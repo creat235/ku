@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Neon Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI,sans-serif;
+}
+
+body{
+  height:100vh;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  color:white;
+}
+
+/* background glow blobs */
+.glow{
+  position:absolute;
+  width:500px;
+  height:500px;
+  border-radius:50%;
+  filter:blur(150px);
+  opacity:0.8;
+  pointer-events:none;
+}
+.glow.one{background:#00fff0; top:10%; left:10%;}
+.glow.two{background:#ff00ff; bottom:10%; right:10%;}
+
+/* input hover glow */
+.input-glow{
+  position:absolute;
+  width:0;
+  height:0;
+  background:radial-gradient(circle,#00fff0aa,transparent 70%);
+  filter:blur(40px);
+  pointer-events:none;
+  transition:0.3s;
+  z-index:1;
+}
+
+/* login box */
+.login,.phase2{
+  width:360px;
+  padding:40px;
+  background:rgba(0,0,0,0.75);
+  border-radius:20px;
+  box-shadow:0 0 40px #00fff099;
+  text-align:center;
+  animation:pop 0.8s ease;
+}
+
+.phase2{
+  display:none;
+}
+
+@keyframes pop{
+  from{opacity:0; transform:scale(0.7);}
+  to{opacity:1; transform:scale(1);}
+}
+
+h2{
+  margin-bottom:30px;
+  font-size:26px;
+  background:linear-gradient(90deg,#00fff0,#ff00ff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.field{
+  position:relative;
+  margin-bottom:25px;
+  z-index:2;
+}
+
+.field input{
+  width:100%;
+  padding:14px;
+  background:#111;
+  border:none;
+  outline:none;
+  border-radius:10px;
+  color:white;
+}
+
+.field label{
+  position:absolute;
+  left:14px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#aaa;
+  pointer-events:none;
+  transition:0.3s;
+}
+
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label{
+  top:-8px;
+  font-size:12px;
+  color:#00fff0;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:25px;
+  background:linear-gradient(90deg,#00fff0,#ff00ff);
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 0 30px #00fff0aa;
+}
+
+#msg,#saved{
+  margin-top:15px;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+<div class="input-glow" id="glow"></div>
+
+<!-- LOGIN PHASE -->
+<div class="login" id="loginBox">
+  <h2>Login</h2>
+
+  <div class="field">
+    <input type="text" id="user" placeholder=" " required>
+    <label>Username</label>
+  </div>
+
+  <div class="field">
+    <input type="password" id="pass" placeholder=" " required>
+    <label>Password</label>
+  </div>
+
+  <button onclick="login()">Login</button>
+  <div id="msg"></div>
+  <div id="saved"></div>
+</div>
+
+<!-- NEXT PHASE -->
+<div class="phase2" id="phase2">
+  <h2>Welcome to Statistics Discipline</h2>
+</div>
+
+<script>
+const glow=document.getElementById("glow");
+const inputs=document.querySelectorAll("input");
+
+// glow only on inputs
+inputs.forEach(input=>{
+  input.addEventListener("mouseenter",e=>{
+    const r=e.target.getBoundingClientRect();
+    glow.style.width=r.width+40+"px";
+    glow.style.height=r.height+40+"px";
+    glow.style.left=r.left-20+"px";
+    glow.style.top=r.top-20+"px";
+  });
+
+  input.addEventListener("mouseleave",()=>{
+    glow.style.width="0";
+    glow.style.height="0";
+  });
+});
+
+// login logic
+function login(){
+  let p=parseInt(pass.value);
+  let msg=document.getElementById("msg");
+  let saved=document.getElementById("saved");
+
+  if(p>=242001 && p<=242040){
+    localStorage.setItem("savedPass",p);
+    msg.style.color="#0f0";
+    msg.innerHTML="✅ Login Successful";
+    saved.innerHTML="🔐 Saved Password: "+p;
+
+    setTimeout(()=>{
+      document.getElementById("loginBox").style.display="none";
+      document.getElementById("phase2").style.display="block";
+    },1500);
+
+  }else{
+    msg.style.color="red";
+    msg.innerHTML="❌ Invalid Password";
+  }
+}
+</script>
+
+</body>
+</html>
